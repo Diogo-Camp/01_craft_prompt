@@ -11,7 +11,7 @@ This is a comprehensive tutorial that demonstrates how to build a basic console 
 - Testing and iterating prompts for better results
 - Integrate chat completion code into a Python application using [Azure AI Inference SDK](https://learn.microsoft.com/rest/api/aifoundry/modelinference/) and sample code via `View Code` feature in AI Toolkit
 
-> **Note:** This sample uses `gpt-4o` model from OpenAI hosted via GitHub for chat completion. To switch to a different GitHub-hosted model, update the `model` variable in [app.py](./app.py). For instructions on changing the model to one hosted by another provider, refer to the [changing-model](https://github.com/microsoft/windows-ai-studio-templates/tree/dev/tutorials/02_switch_models#readme) tutorial.
+> **Note:** This sample uses `gpt-4o` model from OpenAI hosted via GitHub for chat completion. To switch to a different GitHub-hosted model, update the `model` variable in [src/app.py](./src/app.py). For instructions on changing the model to one hosted by another provider, refer to the [changing-model](https://github.com/microsoft/windows-ai-studio-templates/tree/dev/tutorials/02_switch_models#readme) tutorial.
 
 ## Prerequisites
 - Latest version of [Python](https://www.python.org/downloads/).
@@ -24,7 +24,7 @@ This is a comprehensive tutorial that demonstrates how to build a basic console 
 Let's run the app first with the initial prompt: `Generate one educational question for students`.
 
 **Option 1**: run the prompt directly in `Agent Builder`:
-1. Click the [VS Code URL](vscode://ms-windows-ai-studio.windows-ai-studio/open_prompt_builder?model_id=github/gpt-4o&&system_prompt_file=prompt.aitk.txt&&user_prompt=generate%20a%20question%20about%20Newton%27s%20Laws%20of%20Motion) to open the initial prompt in `Agent Builder`.
+1. Click the [VS Code URL](vscode://ms-windows-ai-studio.windows-ai-studio/open_prompt_builder?model_id=github/gpt-4o&&system_prompt_file=prompts/initial_prompt.txt&&user_prompt=generate%20a%20question%20about%20Newton%27s%20Laws%20of%20Motion) to open the initial prompt in `Agent Builder`.
 2. Click the `Run` result to get a response.
 
 **Option 2**: run the app code with the following steps:
@@ -33,9 +33,10 @@ Let's run the app first with the initial prompt: `Generate one educational quest
     - Generate a GitHub Personal Access Token (PAT) at [GitHub Tokens](https://github.com/settings/tokens)
     - Set your token as an environment variable `GITHUB_TOKEN`
 
-3. Navigate to the project directory and run the Python script: `python app.py`
+3. Navigate to the project directory. The tutorial starts with an initial example script (`src/initial_app_example.py`) and finishes with the final, improved script (`src/app.py`).
+4. Run the final Python script: `python src/app.py`
 
-4. Using the chat:
+5. Using the chat:
     - Enter your message at the prompt
     - Wait for the AI response
     - Type `exit` to quit
@@ -241,7 +242,7 @@ The sample output will look like this:
 ### Step 4: Integrate into code
 Once you're satisfied with the AI response, export the code and integrate it with the example chat app.
 1. Click the `View Code` button in the `Agent Builder` and select the SDK used to call the LLM. Here, we select `Azure AI Inference SDK` to maintain consistency with the existing app code.
-2. Copy the generated code and replace the existing implementation in the `chat(user_query)` method in [app.py](./app.py).
+2. Copy the generated code and replace the existing implementation in the `chat(user_query)` method in [src/initial_app_example.py](./src/initial_app_example.py). This will update the simple app to use the new, improved prompt.
 3. Update the last message send to the model to use the `user_query` as input:
 - For Azure OpenAI or OpenAI models:
   ```python
@@ -267,10 +268,10 @@ Once you're satisfied with the AI response, export the code and integrate it wit
   ```
     ![copy-code](./images/copy-code.png)
 
-3. Run `python app.py` to chat with the updated app.
+3. Run `python src/app.py` to chat with the updated app.
   ![updated-app](./images/updated_app.png)
 
-For a complete app code after prompt iteration, you can check [final_app.py](./final_app.py).
+For a complete app code after prompt iteration, you can check [src/app.py](./src/app.py).
 
 ## What's Next
 To explore more tutorials, select the AI Toolkit view in the Activity Bar, then select **CATALOG** > **Tutorials** to open the tutorials:
